@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موقع مجهول</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f0f0f;
+  color: white;
+  text-align: center;
+}
+
+.box {
+  margin-top: 100px;
+}
+
+input, textarea, button {
+  width: 80%;
+  padding: 12px;
+  margin: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  background: gold;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الاسم -->
+<div id="nameScreen" class="box">
+  <h2>✨ منوّر ✨</h2>
+  <p>اكتب اسمك</p>
+  <input id="nameInput" placeholder="اسمك">
+  <br>
+  <button onclick="enter()">دخول</button>
+</div>
+
+<!-- شاشة الترحيب والرسالة -->
+<div id="msgScreen" class="box hidden">
+  <h2 id="welcome"></h2>
+  <p>ابعت رسالة (مجهولة 👀)</p>
+  <textarea id="msg" placeholder="اكتب رسالتك هنا"></textarea>
+  <br>
+  <button onclick="send()">إرسال</button>
+  <p id="done"></p>
+</div>
+
+<script>
+function enter() {
+  let name = document.getElementById("nameInput").value;
+  if (name.trim() === "") return;
+
+  localStorage.setItem("visitorName", name);
+
+  document.getElementById("nameScreen").classList.add("hidden");
+  document.getElementById("msgScreen").classList.remove("hidden");
+
+  document.getElementById("welcome").innerText = "منوّر يا " + name + " ❤️";
+}
+
+function send() {
+  let msg = document.getElementById("msg").value;
+  if (msg.trim() === "") return;
+
+  let messages = JSON.parse(localStorage.getItem("messages") || "[]");
+  messages.push(msg);
+  localStorage.setItem("messages", JSON.stringify(messages));
+
+  document.getElementById("done").innerText = "✅ تم إرسال الرسالة";
+  document.getElementById("msg").value = "";
+}
+</script>
+
+</body>
+</html>
